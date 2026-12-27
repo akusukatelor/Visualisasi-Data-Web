@@ -3,7 +3,7 @@
 Dashboard visualisasi data berbasis web statis menggunakan HTML, CSS, JavaScript, PapaParse, dan Chart.js.
 
 ## Live Demo
-- URL Vercel: https://nama-project-kamu.vercel.app
+- URL Vercel: https://visualisasi-data-web-theta.vercel.app/
 
 ## Sumber Dataset
 - Judul: Most Streamed Spotify Songs 2023
