@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Visualisasi Data — Most Streamed Spotify Songs 2023</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <div class="header-text">
+        <span class="eyebrow">Tugas Visualisasi Data</span>
+        <h1>Analisis Lagu Terpopuler Spotify 2023</h1>
+        <p class="subtitle">
+          Eksplorasi performa streams, tren tahun rilis, dan komposisi kolaborasi artis berdasarkan dataset
+          <strong>Most Streamed Spotify Songs 2023</strong>.
+        </p>
+      </div>
+      <div class="meta-badge" id="datasetMeta">Memuat dataset...</div>
+    </header>
+
+    <div id="statusMessage" class="status-banner hidden" role="alert"></div>
+
+    <section class="controls-card" aria-label="Filter Data">
+      <div class="control-group">
+        <label for="yearFilter">Rentang Tahun Rilis</label>
+        <select id="yearFilter">
+          <option value="all">Semua Tahun</option>
+          <option value="2010">2010 - 2023</option>
+          <option value="2018">2018 - 2023</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="modeFilter">Mode Tangga Nada</label>
+        <select id="modeFilter">
+          <option value="all">Semua Mode (Major &amp; Minor)</option>
+          <option value="Major">Major</option>
+          <option value="Minor">Minor</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="barView">Tampilan Bar Chart</label>
+        <select id="barView">
+          <option value="artist">Top 10 Artis (Total Streams)</option>
+          <option value="track">Top 10 Lagu (Streams Tertinggi)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Ringkasan Statistik">
+      <article class="kpi-card">
+        <span class="kpi-label">Jumlah Lagu Valid</span>
+        <strong class="kpi-value" id="kpiTracks">-</strong>
+        <span class="kpi-meta">Sesuai filter aktif</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Total Akumulasi Streams</span>
+        <strong class="kpi-value" id="kpiStreams">-</strong>
+        <span class="kpi-meta">Gabungan seluruh lagu terfilter</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Rata-rata Streams / Lagu</span>
+        <strong class="kpi-value" id="kpiAvgStreams">-</strong>
+        <span class="kpi-meta">Distribusi performa per trek</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Artis Teratas</span>
+        <strong class="kpi-value kpi-value-text" id="kpiTopArtist">-</strong>
+        <span class="kpi-meta" id="kpiTopArtistMeta">-</span>
+      </article>
+    </section>
+
+    <main class="charts-grid">
+      <section class="chart-card chart-card-wide">
+        <div class="card-header">
+          <h2 id="barTitle">Top 10 Artis Berdasarkan Total Streams</h2>
+          <p class="card-subtitle" id="barSubtitle">
+            Perbandingan akumulasi streams antar kategori kredit artis pada dataset.
+          </p>
+        </div>
+        <div class="chart-wrapper chart-wrapper-tall">
+          <canvas id="barChart"></canvas>
+        </div>
+        <p class="insight-box" id="barInsight">Memuat ringkasan grafik...</p>
+      </section>
+
+      <section class="chart-card">
+        <div class="card-header">
+          <h2>Tren Jumlah Lagu Berdasarkan Tahun Rilis</h2>
+          <p class="card-subtitle">
+            Perubahan jumlah lagu populer yang masuk daftar berdasarkan tahun rilisnya.
+          </p>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="lineChart"></canvas>
+        </div>
+        <p class="insight-box" id="lineInsight">Memuat ringkasan grafik...</p>
+      </section>
+
+      <section class="chart-card">
+        <div class="card-header">
+          <h2>Proporsi Kolaborasi Artis</h2>
+          <p class="card-subtitle">
+            Komposisi lagu berdasarkan jumlah artis yang terlibat (solo, duet, atau 3+ artis).
+          </p>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="pieChart"></canvas>
+        </div>
+        <p class="insight-box" id="pieInsight">Memuat ringkasan grafik...</p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>
+        Sumber data: <em>Most Streamed Spotify Songs 2023</em> (Kaggle — nelgiriyewithana).
+        Dibangun dengan HTML, CSS, JavaScript, PapaParse, dan Chart.js.
+      </p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
